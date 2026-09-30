@@ -1,5 +1,11 @@
 package ie.setu
 
+import model.Note
+import service.NoteService
+import service.addNote
+import service.noteService
+
+
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 fun main() {
@@ -12,5 +18,73 @@ fun main() {
         //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
         // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
         println("i = $i")
+        fun listNotes() {
+            println(noteService.getNotes())
+            fun mainMenu(): Int {
+                print(
+                    """ 
+         > ----------------------------------
+         > |        NOTE KEEPER APP         |
+         > ----------------------------------
+         > | NOTE MENU                      |
+         > |   1) Add a note                |
+         > |   2) List all notes            |
+         > |   3) Update a note             |
+         > |   4) Delete a note             |
+         > ----------------------------------
+         > |   0) Exit                      |
+         > ----------------------------------
+         > ==>> """.trimMargin(">")
+                )
+                return readlnOrNull()?.toIntOrNull() ?: -1
+            }
+
+            fun runMenu() {
+
+                var input: Int
+                do {
+                    input = mainMenu()
+                    when (input) {
+                        1 -> println("Add note will be coded here")
+                        2 -> println("List note will be coded here")
+                        3 -> println("Update note will be coded here")
+                        4 -> println("Delete note will be coded here")
+                        -1 -> println("Exiting App")
+                        1 -> addNote()
+                        2 -> listNotes()
+                        else -> println("Invalid Option")
+                    }
+                } while (input != -1)
+            }
+
+            fun main() {
+                runMenu()
+            }
+
+            fun addNote() {
+                print("Title: ")
+                val title = readlnOrNull() ?: ""
+
+                print("Body: ")
+                val body = readlnOrNull() ?: ""
+
+                print("Priority (1-5): ")
+                val priority = readlnOrNull()?.toIntOrNull() ?: 1
+
+                print("Category: ")
+                val category = readlnOrNull() ?: ""
+
+                noteService.addNote(
+                    Note(0, title, body, priority, category, false)
+                )
+
+                println("Note added")
+                val noteService = NoteService()
+
+                fun listNotes() {
+                    println(noteService.getNotes())
+                }
+            }
+        }
     }
 }
