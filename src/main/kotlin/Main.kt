@@ -2,10 +2,107 @@ package ie.setu
 
 import model.Note
 import service.NoteService
-import service.addNote
 import service.noteService
 
+fun addNote() {
+    print("Title: ")
+    val title = readlnOrNull() ?: ""
 
+    print("Body: ")
+    val body = readlnOrNull() ?: ""
+
+    print("Priority (1-5): ")
+    val priority = readlnOrNull()?.toIntOrNull() ?: 1
+
+    print("Category: ")
+    val category = readlnOrNull() ?: ""
+
+    noteService.addNote(
+        Note(0, title, body, priority, category, false)
+    )
+
+    println("Note added")
+    val noteService = NoteService()
+
+    fun listNotes() {
+        println(noteService.getNotes())
+        fun deleteNote() {
+            print("Enter ID to delete: ")
+            val id = readln().toInt()
+
+            if (noteService.deleteNote(id)) {
+                println("Deleted")
+            } else {
+                println("Not found")
+            }
+            fun updateNote() {
+                print("Enter ID to update: ")
+                val id = readln().toInt()
+
+                print("Title: ")
+                val title = readlnOrNull() ?: ""
+
+                print("Body: ")
+                val body = readlnOrNull() ?: ""
+
+                print("Priority (1-5): ")
+                val priority = readlnOrNull()?.toIntOrNull() ?: 1
+
+                print("Category: ")
+                val category = readlnOrNull() ?: ""
+
+                print("Is archived (y/n): ")
+                val isArchived = when (readlnOrNull()?.lowercase()) {
+                    "y", "yes", "true" -> true
+                    else -> false
+                }
+
+                val updated = Note(id, title, body, priority, category, isArchived)
+
+                if (noteService.updateNote(id, updated)) {
+                    println("Updated")
+                } else {
+                    println("Not found")
+                }
+                fun updateNote() {
+                    print("Enter ID to update: ")
+                    val id = readln().toInt()
+
+                    print("Title: ")
+                    val title = readlnOrNull() ?: ""
+
+                    print("Body: ")
+                    val body = readlnOrNull() ?: ""
+
+                    print("Priority (1-5): ")
+                    val priority = readlnOrNull()?.toIntOrNull() ?: 1
+
+                    print("Category: ")
+                    val category = readlnOrNull() ?: ""
+
+                    print("Is archived (y/n): ")
+                    val isArchived = when (readlnOrNull()?.lowercase()) {
+                        "y", "yes", "true" -> true
+                        else -> false
+                    }
+
+                    val updated = Note(id, title, body, priority, category, isArchived)
+
+                    if (noteService.updateNote(id, updated)) {
+                        println("Updated")
+                    } else {
+                        println("Not found")
+                    }
+                }
+                fun deleteNote() {
+                    print("Enter ID to delete: ")
+                    val id = readln().toInt()
+
+                    if (noteService.deleteNote(id)) {
+                        println("Deleted")
+                    } else {
+                        println("Not found")
+                    }
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 fun main() {
@@ -52,6 +149,8 @@ fun main() {
                         -1 -> println("Exiting App")
                         1 -> addNote()
                         2 -> listNotes()
+                        3 -> updateNote()
+                        4 -> deleteNote()
                         else -> println("Invalid Option")
                     }
                 } while (input != -1)
@@ -61,28 +160,11 @@ fun main() {
                 runMenu()
             }
 
-            fun addNote() {
-                print("Title: ")
-                val title = readlnOrNull() ?: ""
 
-                print("Body: ")
-                val body = readlnOrNull() ?: ""
+                            }
+                        }
 
-                print("Priority (1-5): ")
-                val priority = readlnOrNull()?.toIntOrNull() ?: 1
-
-                print("Category: ")
-                val category = readlnOrNull() ?: ""
-
-                noteService.addNote(
-                    Note(0, title, body, priority, category, false)
-                )
-
-                println("Note added")
-                val noteService = NoteService()
-
-                fun listNotes() {
-                    println(noteService.getNotes())
+                    }
                 }
             }
         }
