@@ -1,7 +1,6 @@
-
 package service
 
-val noteService = service.NoteService()
+val noteService = NoteService()
 
 
 
@@ -28,7 +27,6 @@ fun addNote(note: Note)  {
         }
         return false
     }
-
 
     fun getNotes(): List<Note> {
     return notes
