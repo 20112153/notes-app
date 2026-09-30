@@ -1,6 +1,7 @@
+
 package service
 
-val noteService = NoteService()
+val noteService = service.NoteService()
 
 
 

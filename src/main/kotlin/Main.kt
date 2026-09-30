@@ -1,4 +1,5 @@
 package ie.setu
+import io.github.oshai.kotlinlogging.KotlinLogging
 
 import model.Note
 import service.NoteService
@@ -122,9 +123,10 @@ fun addNote() {
                     } else {
                         println("Not found")
                     }
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+                    private val logger = KotlinLogging.logger {}
+                    import io.github.oshai.kotlinlogging.KotlinLogging
 fun main() {
+    logger.info { "Notes App Started" }
     val name = "Kotlin"
     //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
     // to see how IntelliJ IDEA suggests fixing it.
