@@ -1,17 +1,20 @@
-package ie.setu
-
 import io.github.oshai.kotlinlogging.KotlinLogging
 import model.Note
-import service.noteService
+import service.NoteService
 import utils.readNextBoolean
 import utils.readNextInt
-import utils.readNextString
+import utils.readNextLine
 
+val noteService = NoteService()
 private val logger = KotlinLogging.logger {}
 
+fun main(){
+    logger.info { "Notes App Starting" }
+    runMenu()
+}
+
 fun mainMenu(): Int {
-    print(
-        """
+    print(""" 
          > ----------------------------------
          > |        NOTE KEEPER APP         |
          > ----------------------------------
@@ -23,17 +26,30 @@ fun mainMenu(): Int {
          > ----------------------------------
          > |   0) Exit                      |
          > ----------------------------------
-         > """.trimMargin(">")
-    )
-
+         > """.trimMargin(">"))
     return readNextInt("==>> ")
 }
 
-fun addNote() {
-    val title = readNextString("Title: ")
-    val body = readNextString("Body: ")
+fun runMenu (){
+    var input : Int
+    do {
+        input = mainMenu()
+        when(input) {
+            1 -> addNote()
+            2 -> listNotes()
+            3 -> updateNote()
+            4 -> deleteNote()
+            0 -> logger.info { "Notes App Exiting" }
+            else -> println("Invalid Option")
+        }
+    } while (input != 0)
+}
+
+fun addNote(){
+    val title = readNextLine("Title: ")
+    val body = readNextLine("Body: ")
     val priority = readNextInt("Priority (1-5): ")
-    val category = readNextString("Category: ")
+    val category = readNextLine("Category: ")
 
     noteService.addNote(
         Note(0, title, body, priority, category, false)
@@ -43,32 +59,18 @@ fun addNote() {
 }
 
 fun listNotes() {
-    noteService.getNotes().forEach {
-        println(it)
-    }
+    noteService.getNotes().forEach { println(it) }
 }
 
 fun updateNote() {
-    val id = readNextInt("Enter ID to update: ")
-
-    val title = readNextString("Title: ")
-
-    val body = readNextString("Body: ")
-
+    val id = readNextInt("Enter ID: ")
+    val title = readNextLine("Title: ")
+    val body = readNextLine("Body: ")
     val priority = readNextInt("Priority (1-5): ")
+    val category = readNextLine("Category: ")
+    val isArchived = readNextBoolean("Archive the note (y/n): ")
 
-    val category = readNextString("Category: ")
-
-    val isArchived = readNextBoolean("Is archived (y/n): ")
-
-    val updated = Note(
-        id,
-        title,
-        body,
-        priority,
-        category,
-        isArchived
-    )
+    val updated = Note(id, title, body, priority, category, isArchived)
 
     if (noteService.updateNote(id, updated)) {
         println("Updated")
@@ -78,7 +80,7 @@ fun updateNote() {
 }
 
 fun deleteNote() {
-    val id = readNextInt("Enter ID to delete: ")
+    val id = readNextInt("Enter ID: ")
 
     if (noteService.deleteNote(id)) {
         println("Deleted")
@@ -87,25 +89,4 @@ fun deleteNote() {
     }
 }
 
-fun runMenu() {
-    var input: Int
 
-    do {
-        input = mainMenu()
-
-        when (input) {
-            1 -> addNote()
-            2 -> listNotes()
-            3 -> updateNote()
-            4 -> deleteNote()
-            0 -> println("Exiting App")
-            else -> println("Invalid Option")
-        }
-
-    } while (input != 0)
-}
-
-fun main() {
-    logger.info { "Notes App Started" }
-    runMenu()
-}
