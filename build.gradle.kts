@@ -10,6 +10,9 @@ repositories {
 }
 
 dependencies {
+    implementation("tools.jackson.core:jackson-databind:3.1.4")
+    implementation("tools.jackson.module:jackson-module-kotlin:3.1.4")
+    implementation("tools.jackson.dataformat:jackson-dataformat-xml:3.1.4")
     testImplementation(kotlin("test-junit5"))
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
     // Source: https://mvnrepository.com/artifact/io.github.oshai/kotlin-logging-jvm

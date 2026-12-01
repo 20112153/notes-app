@@ -9,3 +9,8 @@ Kotlin command-line note keeper for the SETU Software Development Tools labs.
 Build and test: gradlew.bat test (Windows) or ./gradlew test (Linux/macOS).
 
 Course reference: https://tutors.dev/course/sdt-sept-2026
+## V3.0
+- Report notes by archive status, category and priority.
+- Save and load using XML or JSON (JSON is the default).
+- Restore IDs after loading to avoid duplicate identifiers.
+- Persistence tests use isolated temporary files.

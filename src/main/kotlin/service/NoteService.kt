@@ -1,10 +1,13 @@
 package service
 
 import model.Note
+import persistence.Serializer
+import persistence.JSONSerializer
+import java.io.File
 
-class NoteService {
+class NoteService(private val serializer: Serializer = JSONSerializer(File("notes.json"))) {
 
-    private val notes = ArrayList<Note>()
+    private var notes = ArrayList<Note>()
     private var lastId = 0
     private fun getId(): Int = lastId++
 
@@ -59,7 +62,7 @@ class NoteService {
 
     fun numberOfNotesByCategory(category: String): Int {
         var count = 0
-        for (note in notes) if (note.category == category) count++
+        for (note in notes) if (note.category.equals(category, ignoreCase = true)) count++
         return count
     }
 
@@ -67,5 +70,39 @@ class NoteService {
         var count = 0
         for (note in notes) if (note.priority == priority) count++
         return count
+    }
+    fun getActiveNotes(): List<Note> {
+        val result = ArrayList<Note>()
+        for (note in notes) if (!note.isArchived) result.add(note)
+        return result
+    }
+
+    fun getArchivedNotes(): List<Note> {
+        val result = ArrayList<Note>()
+        for (note in notes) if (note.isArchived) result.add(note)
+        return result
+    }
+
+    fun getNotesByCategory(category: String): List<Note> {
+        val result = ArrayList<Note>()
+        for (note in notes) if (note.category.equals(category, ignoreCase = true)) result.add(note)
+        return result
+    }
+
+    fun getNotesByPriority(priority: Int): List<Note> {
+        val result = ArrayList<Note>()
+        for (note in notes) if (note.priority == priority) result.add(note)
+        return result
+    }
+
+    fun load() {
+        val loaded = serializer.read(Array<Note>::class.java)
+        require(loaded.map { it.id }.distinct().size == loaded.size) { "Duplicate note IDs" }
+        notes = loaded.toCollection(ArrayList())
+        lastId = (notes.maxOfOrNull { it.id } ?: -1) + 1
+    }
+
+    fun store() {
+        serializer.write(notes.toTypedArray())
     }
 }
