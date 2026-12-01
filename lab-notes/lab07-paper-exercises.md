@@ -1,6 +1,6 @@
 # Lab 07 paper exercises
 
-AI-assisted practice answers based on the course's five paper exercises.
+Answers to the five lambda exercises from Lab 07, worked through with AI assistance.
 
 ## 1 - Delete without a lambda
 
@@ -43,4 +43,4 @@ AI-assisted practice answers based on the course's five paper exercises.
 
 ## 5 - Same condition
 
-The course duplicates exercise 4. The same solution applies.
+This is the same question as exercise 4, so the answer is the same.

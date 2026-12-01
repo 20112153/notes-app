@@ -7,7 +7,7 @@ plugins {
 }
 
 group = "ie.setu"
-version = "5.0"
+version = "1.0"
 
 repositories {
     mavenCentral()

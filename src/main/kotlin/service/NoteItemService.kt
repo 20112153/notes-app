@@ -5,12 +5,23 @@ import persistence.JSONSerializer
 import persistence.Serializer
 import java.io.File
 
-/** Stores note-item links separately from either model. */
+/**
+ * Keeps track of which items belong to which notes.
+ *
+ * @property serializer Reads and writes the links file.
+ */
 class NoteItemService(
     private val serializer: Serializer = JSONSerializer(File("note-items.json")),
 ) {
     private var noteItems = ArrayList<NoteItem>()
 
+    /**
+     * Links an existing item to a note without adding duplicates.
+     *
+     * @param noteId ID of the note.
+     * @param itemId ID of the item.
+     * @return True if a new link was added.
+     */
     fun addItemToNote(
         noteId: Int,
         itemId: Int,

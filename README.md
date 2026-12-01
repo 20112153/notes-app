@@ -1,42 +1,45 @@
 # Notes App
 
-Kotlin command-line note keeper for the SETU Software Development Tools labs.
+A Kotlin console app for keeping track of notes and tasks, built for the SDT labs.
 
-## V2.0
-- CRUD for notes, stable note IDs, archive and counting operations.
-- JUnit 5 tests for service operations and edge cases.
+## What it does
 
-Build and test: gradlew.bat test (Windows) or ./gradlew test (Linux/macOS).
+- Add, list, update, delete and archive notes.
+- Search by title or body and filter by category, priority or archive status.
+- Set a status and add tags to a note.
+- Create items, mark them complete and link the same item to multiple notes.
+- Save and load notes, items and links. JSON is used by default; XML serializers are also included and tested.
 
-Course reference: https://tutors.dev/course/sdt-sept-2026
-## V3.0
-- Report notes by archive status, category and priority.
-- Save and load using XML or JSON (JSON is the default).
-- Restore IDs after loading to avoid duplicate identifiers.
-- Persistence tests use isolated temporary files.
+## Running it
 
-## V4.0
-- Lambda-based counting, listing and title/body search.
-- Note status and multiple tags.
-- Input validation and tests for priority, category, status and tags.
-- Paper exercise answers in lab-notes.
+Requires JDK 25. On Windows, run:
 
-## V5.0
-- Separate Item and NoteItem models and services.
-- Many-to-many links, duplicate prevention, reverse lookup and item reports.
-- Save/load all three lists and restore IDs and relationships.
-- Tests include the course's exact two-note, two-item restart scenario.
+    gradlew.bat build
+    java -jar build/libs/notes-app-1.0.jar
 
-## Lab 09 - Build tooling
-- Gradle 9.3 wrapper and JDK 25.
-- Run tests: ./gradlew test
-- Coverage: ./gradlew jacocoTestReport
-- Documentation: ./gradlew dokkaGenerateHtml
-- Style: ./gradlew ktlintCheck (use ktlintFormat to format)
-- Build the executable JAR: ./gradlew build
-- Run: java -jar build/libs/notes-app-5.0.jar
+On Linux or macOS, use ./gradlew instead of gradlew.bat.
 
-## Lab 10 - Continuous integration
-The Build, Test and Report workflow runs on pushes and pull requests to master, and can be launched manually. It produces four separately downloadable artifacts: executable JAR, JUnit HTML report, JaCoCo HTML report and Dokka HTML documentation.
+The menu has options 20 and 21 to save and load all data. Option 0 exits the app. Saved files are kept locally, not in Git.
 
-Workflow: .github/workflows/build-test-report.yml
+## Tests and reports
+
+    gradlew.bat test
+    gradlew.bat jacocoTestReport
+    gradlew.bat dokkaGenerateHtml
+    gradlew.bat ktlintCheck
+
+The HTML reports are in build/reports and build/dokka/html. The GitHub Actions workflow also builds the JAR and uploads the three reports.
+
+## Versions
+
+| Version | Changes |
+| --- | --- |
+| V1.0 | Original CRUD app |
+| V1.0.1 | Fixes compilation and input handling in the original version |
+| V2.0 | JUnit tests, note IDs, archive and count functions |
+| V3.0 | List menu, reports and XML/JSON persistence |
+| V4.0 | Lambdas, search, status, tags and input validation |
+| V5.0 | Items and many-to-many links |
+| Labs 09-10 | Gradle tasks, documentation, coverage, linting and GitHub Actions |
+
+The lab exercises are based on the [SDT course](https://tutors.dev/course/sdt-sept-2026). AI assistance was used for implementation, debugging and checking the lab work.
