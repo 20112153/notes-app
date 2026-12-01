@@ -15,7 +15,7 @@ class PersistenceTest {
 
     private fun roundTrip(serializer: Serializer) {
         val original = NoteService(serializer)
-        original.addNote(Note(0, "One", "First", 1, "Home", false))
+        original.addNote(Note(0, "One", "First", 1, "Home", false, "doing", listOf("tag1", "tag2")))
         original.addNote(Note(0, "Two", "Second", 2, "Work", false))
         original.addNote(Note(0, "Three", "Third", 3, "College", false))
         original.archiveNote(2)
@@ -44,7 +44,7 @@ class PersistenceTest {
     @Test fun emptyXmlRoundTrip() = emptyRoundTrip(XMLSerializer(temp.resolve("empty.xml").toFile()))
     @Test fun reportLists() {
         val service = NoteService()
-        service.addNote(Note(0, "One", "First", 1, "Home", false))
+        service.addNote(Note(0, "One", "First", 1, "Home", false, "doing", listOf("tag1", "tag2")))
         service.addNote(Note(0, "Two", "Second", 2, "Work", false))
         service.archiveNote(1)
         assertEquals(listOf(0), service.getActiveNotes().map { it.id })
