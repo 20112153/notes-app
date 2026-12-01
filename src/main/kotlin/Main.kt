@@ -1,12 +1,17 @@
 import io.github.oshai.kotlinlogging.KotlinLogging
 import model.Note
+import model.Item
 import service.NoteService
+import service.ItemService
+import service.NoteItemService
 import utils.readNextBoolean
 import utils.readNextInt
 import utils.readNextLine
 import utils.ValidateInput
 
 val noteService = NoteService()
+val itemService = ItemService()
+val noteItemService = NoteItemService()
 private val logger = KotlinLogging.logger {}
 
 fun main(){
@@ -26,8 +31,17 @@ fun mainMenu(): Int {
          > |   4) Delete a note             |
          > |   5) Archive a note            |
          > |   6) Search notes              |
-         > |  20) Save notes                |
-         > |  21) Load notes                |
+         > |   7) Add item to note          |
+         > |   8) View items for note       |
+         > ----------------------------------
+         > | ITEM MENU                      |
+         > |  10) Add an item               |
+         > |  11) List all items            |
+         > |  12) Search items              |
+         > |  13) Item report               |
+         > |  14) Set completion            |
+         > |  20) Save all                  |
+         > |  21) Load all                  |
          > ----------------------------------
          > |   0) Exit                      |
          > ----------------------------------
@@ -46,6 +60,13 @@ fun runMenu (){
             4 -> deleteNote()
             5 -> archiveNote()
             6 -> searchNotes()
+            7 -> addItemToNote()
+            8 -> viewItemsForNote()
+            10 -> addItem()
+            11 -> printItems(itemService.getItems())
+            12 -> searchItems()
+            13 -> itemReport()
+            14 -> setItemCompletion()
             20 -> save()
             21 -> load()
             0 -> logger.info { "Notes App Exiting" }
@@ -104,6 +125,7 @@ fun deleteNote() {
     val id = readNextInt("Enter ID: ")
 
     if (noteService.deleteNote(id)) {
+        noteItemService.removeLinksForNote(id)
         println("Deleted")
     } else {
         println("Not found")
@@ -128,7 +150,9 @@ fun archiveNote() {
 fun save() {
     try {
         noteService.store()
-        println("Notes saved")
+        itemService.store()
+        noteItemService.store()
+        println("Notes, items and links saved")
     } catch (e: Exception) {
         println("Unable to save: " + e.message)
     }
@@ -137,7 +161,10 @@ fun save() {
 fun load() {
     try {
         noteService.load()
-        println("Notes loaded")
+        itemService.load()
+        noteItemService.load()
+        noteItemService.removeInvalidLinks(noteService.getNotes().map { it.id }.toSet(), itemService.getItems().map { it.id }.toSet())
+        println("Notes, items and links loaded")
     } catch (e: Exception) {
         println("Unable to load: " + e.message)
     }
@@ -146,4 +173,64 @@ fun searchNotes() {
     val query = readNextLine("Search title/body: ")
     val notes = noteService.searchNotesByContent(query)
     if (notes.isEmpty()) println("No notes found") else printNotes(notes)
+}
+fun addItem() {
+    val description = readNextLine("Description: ").trim()
+    if (description.isEmpty()) {
+        println("Description cannot be empty")
+        return
+    }
+    itemService.addItem(Item(description = description))
+    println("Item added")
+}
+
+fun printItems(items: List<Item>) {
+    println("Items found: " + items.size)
+    items.forEach { println(it) }
+}
+
+fun searchItems() {
+    val query = readNextLine("Search item description: ")
+    printItems(itemService.searchItemsByContent(query))
+}
+
+fun itemReport() {
+    println("Total: " + itemService.numberOfItems())
+    println("Completed: " + itemService.numberOfCompletedItems())
+    println("Incomplete: " + itemService.numberOfIncompleteItems())
+}
+
+fun setItemCompletion() {
+    printItems(itemService.getItems())
+    val id = readNextInt("Item ID: ")
+    val completed = readNextBoolean("Completed (y/n): ")
+    println(if (itemService.setCompleted(id, completed)) "Updated" else "Item not found")
+}
+
+fun addItemToNote() {
+    printNotes(noteService.getNotes())
+    val noteId = readNextInt("Note ID: ")
+    if (noteService.findNoteById(noteId) == null) {
+        println("Note not found")
+        return
+    }
+    printItems(itemService.getItems())
+    val itemId = readNextInt("Item ID: ")
+    if (itemService.findItemById(itemId) == null) {
+        println("Item not found")
+        return
+    }
+    println(if (noteItemService.addItemToNote(noteId, itemId)) "Item linked" else "Already linked")
+}
+
+fun viewItemsForNote() {
+    printNotes(noteService.getNotes())
+    val noteId = readNextInt("Note ID: ")
+    val note = noteService.findNoteById(noteId)
+    if (note == null) {
+        println("Note not found")
+        return
+    }
+    println(note.title)
+    printItems(noteItemService.getItemIdsForNote(noteId).mapNotNull { itemService.findItemById(it) })
 }
