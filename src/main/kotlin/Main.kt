@@ -20,9 +20,12 @@ fun mainMenu(): Int {
          > ----------------------------------
          > | NOTE MENU                      |
          > |   1) Add a note                |
-         > |   2) List all notes            |
+         > |   2) List notes                |
          > |   3) Update a note             |
          > |   4) Delete a note             |
+         > |   5) Archive a note            |
+         > |  20) Save notes                |
+         > |  21) Load notes                |
          > ----------------------------------
          > |   0) Exit                      |
          > ----------------------------------
@@ -39,6 +42,9 @@ fun runMenu (){
             2 -> listNotes()
             3 -> updateNote()
             4 -> deleteNote()
+            5 -> archiveNote()
+            20 -> save()
+            21 -> load()
             0 -> logger.info { "Notes App Exiting" }
             else -> println("Invalid Option")
         }
@@ -59,7 +65,15 @@ fun addNote(){
 }
 
 fun listNotes() {
-    noteService.getNotes().forEach { println(it) }
+    val notes = when (readNextInt("1) All  2) Active  3) Archived  4) Category  5) Priority: ")) {
+        1 -> noteService.getNotes()
+        2 -> noteService.getActiveNotes()
+        3 -> noteService.getArchivedNotes()
+        4 -> noteService.getNotesByCategory(readNextLine("Category: "))
+        5 -> noteService.getNotesByPriority(readNextInt("Priority: "))
+        else -> { println("Invalid option"); return }
+    }
+    printNotes(notes)
 }
 
 fun updateNote() {
@@ -90,3 +104,34 @@ fun deleteNote() {
 }
 
 
+
+fun printNotes(notes: List<Note>) {
+    println("Notes found: " + notes.size)
+    notes.forEach { println(it) }
+}
+
+fun archiveNote() {
+    val active = noteService.getActiveNotes()
+    printNotes(active)
+    if (active.isEmpty()) return
+    val id = readNextInt("ID to archive: ")
+    println(if (noteService.archiveNote(id)) "Archived" else "Active note not found")
+}
+
+fun save() {
+    try {
+        noteService.store()
+        println("Notes saved")
+    } catch (e: Exception) {
+        println("Unable to save: " + e.message)
+    }
+}
+
+fun load() {
+    try {
+        noteService.load()
+        println("Notes loaded")
+    } catch (e: Exception) {
+        println("Unable to load: " + e.message)
+    }
+}
