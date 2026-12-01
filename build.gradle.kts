@@ -1,5 +1,6 @@
 plugins {
-    kotlin("jvm") version "2.4.20"
+    kotlin("jvm") version "2.3.21"
+    application
 }
 
 group = "ie.setu"
@@ -10,13 +11,13 @@ repositories {
 }
 
 dependencies {
-    testImplementation(kotlin("test"))
+    testImplementation(kotlin("test-junit5"))
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
     // Source: https://mvnrepository.com/artifact/io.github.oshai/kotlin-logging-jvm
     implementation("io.github.oshai:kotlin-logging-jvm:8.0.4")
     // Source: https://mvnrepository.com/artifact/org.slf4j/slf4j-simple
     implementation("org.slf4j:slf4j-simple:2.0.18")
 }
-
 
 kotlin {
     jvmToolchain(25)
@@ -25,3 +26,4 @@ kotlin {
 tasks.test {
     useJUnitPlatform()
 }
+application { mainClass.set("MainKt") }
