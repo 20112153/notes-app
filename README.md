@@ -26,3 +26,12 @@ Course reference: https://tutors.dev/course/sdt-sept-2026
 - Many-to-many links, duplicate prevention, reverse lookup and item reports.
 - Save/load all three lists and restore IDs and relationships.
 - Tests include the course's exact two-note, two-item restart scenario.
+
+## Lab 09 - Build tooling
+- Gradle 9.3 wrapper and JDK 25.
+- Run tests: ./gradlew test
+- Coverage: ./gradlew jacocoTestReport
+- Documentation: ./gradlew dokkaGenerateHtml
+- Style: ./gradlew ktlintCheck (use ktlintFormat to format)
+- Build the executable JAR: ./gradlew build
+- Run: java -jar build/libs/notes-app-5.0.jar

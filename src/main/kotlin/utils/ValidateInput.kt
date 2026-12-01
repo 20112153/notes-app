@@ -4,9 +4,17 @@ object ValidateInput {
     val statuses = listOf("todo", "doing", "done")
 
     fun isValidStatus(status: String) = statuses.contains(status.trim().lowercase())
+
     fun isValidTitle(title: String) = title.isNotBlank()
+
     fun isValidTag(tag: String) = tag.isNotBlank() && tag.length <= 30
-    fun parseTags(input: String) = input.split(",").map { it.trim() }.filter { it.isNotEmpty() }.distinct()
+
+    fun parseTags(input: String) =
+        input
+            .split(",")
+            .map { it.trim() }
+            .filter { it.isNotEmpty() }
+            .distinct()
 
     fun readPriority(): Int {
         while (true) {

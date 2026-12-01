@@ -1,10 +1,12 @@
 package persistence
 
-import java.io.File
 import tools.jackson.dataformat.xml.XmlMapper
 import tools.jackson.module.kotlin.kotlinModule
+import java.io.File
 
-class XMLSerializer(private val file: File) : Serializer {
+class XMLSerializer(
+    private val file: File,
+) : Serializer {
     private val mapper = XmlMapper.builder().addModule(kotlinModule()).build()
 
     override fun write(obj: Any?) {

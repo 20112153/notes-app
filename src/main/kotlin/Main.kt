@@ -1,26 +1,28 @@
 import io.github.oshai.kotlinlogging.KotlinLogging
-import model.Note
 import model.Item
-import service.NoteService
+import model.Note
 import service.ItemService
 import service.NoteItemService
+import service.NoteService
+import utils.ValidateInput
 import utils.readNextBoolean
 import utils.readNextInt
 import utils.readNextLine
-import utils.ValidateInput
 
 val noteService = NoteService()
 val itemService = ItemService()
 val noteItemService = NoteItemService()
 private val logger = KotlinLogging.logger {}
 
-fun main(){
+/** Entry point for the interactive notes and items console application. */
+fun main() {
     logger.info { "Notes App Starting" }
     runMenu()
 }
 
 fun mainMenu(): Int {
-    print(""" 
+    print(
+        """ 
          > ----------------------------------
          > |        NOTE KEEPER APP         |
          > ----------------------------------
@@ -45,15 +47,16 @@ fun mainMenu(): Int {
          > ----------------------------------
          > |   0) Exit                      |
          > ----------------------------------
-         > """.trimMargin(">"))
+         > """.trimMargin(">"),
+    )
     return readNextInt("==>> ")
 }
 
-fun runMenu (){
-    var input : Int
+fun runMenu() {
+    var input: Int
     do {
         input = mainMenu()
-        when(input) {
+        when (input) {
             1 -> addNote()
             2 -> listNotes()
             3 -> updateNote()
@@ -75,7 +78,7 @@ fun runMenu (){
     } while (input != 0)
 }
 
-fun addNote(){
+fun addNote() {
     val title = ValidateInput.readTitle()
     val body = readNextLine("Body: ")
     val priority = ValidateInput.readPriority()
@@ -84,21 +87,40 @@ fun addNote(){
     val tags = ValidateInput.readTags()
 
     noteService.addNote(
-        Note(0, title, body, priority, category, false, status, tags)
+        Note(0, title, body, priority, category, false, status, tags),
     )
 
     println("Note added")
 }
 
 fun listNotes() {
-    val notes = when (readNextInt("1) All  2) Active  3) Archived  4) Category  5) Priority: ")) {
-        1 -> noteService.getNotes()
-        2 -> noteService.getActiveNotes()
-        3 -> noteService.getArchivedNotes()
-        4 -> noteService.getNotesByCategory(readNextLine("Category: "))
-        5 -> noteService.getNotesByPriority(readNextInt("Priority: "))
-        else -> { println("Invalid option"); return }
-    }
+    val notes =
+        when (readNextInt("1) All  2) Active  3) Archived  4) Category  5) Priority: ")) {
+            1 -> {
+                noteService.getNotes()
+            }
+
+            2 -> {
+                noteService.getActiveNotes()
+            }
+
+            3 -> {
+                noteService.getArchivedNotes()
+            }
+
+            4 -> {
+                noteService.getNotesByCategory(readNextLine("Category: "))
+            }
+
+            5 -> {
+                noteService.getNotesByPriority(readNextInt("Priority: "))
+            }
+
+            else -> {
+                println("Invalid option")
+                return
+            }
+        }
     printNotes(notes)
 }
 
@@ -131,8 +153,6 @@ fun deleteNote() {
         println("Not found")
     }
 }
-
-
 
 fun printNotes(notes: List<Note>) {
     println("Notes found: " + notes.size)
@@ -169,11 +189,13 @@ fun load() {
         println("Unable to load: " + e.message)
     }
 }
+
 fun searchNotes() {
     val query = readNextLine("Search title/body: ")
     val notes = noteService.searchNotesByContent(query)
     if (notes.isEmpty()) println("No notes found") else printNotes(notes)
 }
+
 fun addItem() {
     val description = readNextLine("Description: ").trim()
     if (description.isEmpty()) {
