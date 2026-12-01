@@ -8,16 +8,24 @@ import utils.ValidateInput
 import utils.readNextBoolean
 import utils.readNextInt
 import utils.readNextLine
+import java.io.File
 
-val noteService = NoteService()
-val itemService = ItemService()
-val noteItemService = NoteItemService()
+var noteService = NoteService()
+    private set
+var itemService = ItemService()
+    private set
+var noteItemService = NoteItemService()
+    private set
 private val logger = KotlinLogging.logger {}
 
 /** Entry point for the interactive notes and items console application. */
 fun main() {
     logger.info { "Notes App Starting" }
-    runMenu()
+    try {
+        runMenu()
+    } catch (_: java.io.EOFException) {
+        logger.info { "Input closed. Exiting." }
+    }
 }
 
 fun mainMenu(): Int {
@@ -180,10 +188,19 @@ fun save() {
 
 fun load() {
     try {
-        noteService.load()
-        itemService.load()
-        noteItemService.load()
-        noteItemService.removeInvalidLinks(noteService.getNotes().map { it.id }.toSet(), itemService.getItems().map { it.id }.toSet())
+        val loadedNotes = NoteService()
+        val loadedItems = ItemService()
+        val loadedLinks = NoteItemService()
+        loadedNotes.load()
+        // Older versions only saved notes. Both item files must exist or both be absent.
+        if (File("items.json").exists() || File("note-items.json").exists()) {
+            loadedItems.load()
+            loadedLinks.load()
+        }
+        loadedLinks.removeInvalidLinks(loadedNotes.getNotes().map { it.id }.toSet(), loadedItems.getItems().map { it.id }.toSet())
+        noteService = loadedNotes
+        itemService = loadedItems
+        noteItemService = loadedLinks
         println("Notes, items and links loaded")
     } catch (e: Exception) {
         println("Unable to load: " + e.message)
