@@ -20,3 +20,9 @@ Course reference: https://tutors.dev/course/sdt-sept-2026
 - Note status and multiple tags.
 - Input validation and tests for priority, category, status and tags.
 - Paper exercise answers in lab-notes.
+
+## V5.0
+- Separate Item and NoteItem models and services.
+- Many-to-many links, duplicate prevention, reverse lookup and item reports.
+- Save/load all three lists and restore IDs and relationships.
+- Tests include the course's exact two-note, two-item restart scenario.

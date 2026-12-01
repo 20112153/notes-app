@@ -46,3 +46,8 @@ bin/
 # Runtime persistence data
 /notes.json
 /notes.xml
+
+/items.json
+/note-items.json
+/items.xml
+/note-items.xml
