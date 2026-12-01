@@ -1,12 +1,14 @@
 package service
 
-import java.nio.file.Path
 import model.Item
 import model.Note
-import org.junit.jupiter.api.Assertions.*
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
 import persistence.JSONSerializer
+import java.nio.file.Path
 
 class NoteItemServiceTest {
     @TempDir
@@ -60,10 +62,14 @@ class NoteItemServiceTest {
         restoredLinks.load()
         assertEquals("Kotlin Assignment", restoredNotes.findNoteById(0)?.title)
         assertEquals("Weekly Tasks", restoredNotes.findNoteById(1)?.title)
-        assertEquals(listOf("Complete JUnit tests", "Write README"),
-            restoredLinks.getItemIdsForNote(0).mapNotNull { restoredItems.findItemById(it)?.description })
-        assertEquals(listOf("Complete JUnit tests"),
-            restoredLinks.getItemIdsForNote(1).mapNotNull { restoredItems.findItemById(it)?.description })
+        assertEquals(
+            listOf("Complete JUnit tests", "Write README"),
+            restoredLinks.getItemIdsForNote(0).mapNotNull { restoredItems.findItemById(it)?.description },
+        )
+        assertEquals(
+            listOf("Complete JUnit tests"),
+            restoredLinks.getItemIdsForNote(1).mapNotNull { restoredItems.findItemById(it)?.description },
+        )
     }
 
     @Test fun emptyLinksRoundTrip() {

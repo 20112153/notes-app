@@ -1,6 +1,8 @@
 package utils
 
-import org.junit.jupiter.api.Assertions.*
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
 class ValidateInputTest {
@@ -10,6 +12,7 @@ class ValidateInputTest {
         assertTrue(ValidateInput.isValidStatus("done"))
         assertFalse(ValidateInput.isValidStatus("bad"))
     }
+
     @Test fun tagsAndTitle() {
         assertEquals(listOf("one", "two"), ValidateInput.parseTags("one, two, ,one"))
         assertFalse(ValidateInput.isValidTag(" "))

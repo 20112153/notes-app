@@ -1,13 +1,14 @@
 package service
 
-import java.nio.file.Path
 import model.Note
-import org.junit.jupiter.api.Assertions.*
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
 import persistence.JSONSerializer
-import persistence.XMLSerializer
 import persistence.Serializer
+import persistence.XMLSerializer
+import java.nio.file.Path
 
 class PersistenceTest {
     @TempDir
@@ -30,6 +31,7 @@ class PersistenceTest {
     }
 
     @Test fun jsonRoundTrip() = roundTrip(JSONSerializer(temp.resolve("notes.json").toFile()))
+
     @Test fun xmlRoundTrip() = roundTrip(XMLSerializer(temp.resolve("notes.xml").toFile()))
 
     private fun emptyRoundTrip(serializer: Serializer) {
@@ -41,7 +43,9 @@ class PersistenceTest {
     }
 
     @Test fun emptyJsonRoundTrip() = emptyRoundTrip(JSONSerializer(temp.resolve("empty.json").toFile()))
+
     @Test fun emptyXmlRoundTrip() = emptyRoundTrip(XMLSerializer(temp.resolve("empty.xml").toFile()))
+
     @Test fun reportLists() {
         val service = NoteService()
         service.addNote(Note(0, "One", "First", 1, "Home", false, "doing", listOf("tag1", "tag2")))

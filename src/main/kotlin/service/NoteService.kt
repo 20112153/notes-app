@@ -1,31 +1,35 @@
 package service
 
 import model.Note
-import persistence.Serializer
 import persistence.JSONSerializer
+import persistence.Serializer
 import java.io.File
 
-class NoteService(private val serializer: Serializer = JSONSerializer(File("notes.json"))) {
-
+/** Manages the note collection, identifiers, search and persistence. */
+class NoteService(
+    private val serializer: Serializer = JSONSerializer(File("notes.json")),
+) {
     private var notes = ArrayList<Note>()
     private var lastId = 0
+
     private fun getId(): Int = lastId++
 
+    /** Adds a note, assigns a new ID and marks it active. */
     fun addNote(note: Note) {
         note.id = getId()
         note.isArchived = false
         notes.add(note)
     }
 
-    fun getNotes(): List<Note> {
-        return notes
-    }
+    fun getNotes(): List<Note> = notes
 
-    fun deleteNote(id: Int): Boolean {
-        return notes.removeIf { it.id == id }
-    }
+    fun deleteNote(id: Int): Boolean = notes.removeIf { it.id == id }
 
-    fun updateNote(id: Int, updated: Note): Boolean {
+    /** Replaces a note while preserving its existing ID. */
+    fun updateNote(
+        id: Int,
+        updated: Note,
+    ): Boolean {
         val index = notes.indexOfFirst { it.id == id }
         if (index != -1) {
             updated.id = id
@@ -34,6 +38,7 @@ class NoteService(private val serializer: Serializer = JSONSerializer(File("note
         }
         return false
     }
+
     fun findNoteById(id: Int): Note? = notes.find { it.id == id }
 
     fun archiveNote(id: Int): Boolean {
@@ -64,10 +69,13 @@ class NoteService(private val serializer: Serializer = JSONSerializer(File("note
 
     fun getNotesByPriority(priority: Int) = notes.filter { it.priority == priority }
 
-    fun searchNotesByContent(content: String) = notes.filter {
-        it.title.contains(content, ignoreCase = true) || it.body.contains(content, ignoreCase = true)
-    }
+    /** Finds notes whose title or body contains the supplied text, ignoring case. */
+    fun searchNotesByContent(content: String) =
+        notes.filter {
+            it.title.contains(content, ignoreCase = true) || it.body.contains(content, ignoreCase = true)
+        }
 
+    /** Restores saved notes and advances ID generation past the highest saved ID. */
     fun load() {
         val loaded = serializer.read(Array<Note>::class.java)
         require(loaded.map { it.id }.distinct().size == loaded.size) { "Duplicate note IDs" }
@@ -75,6 +83,7 @@ class NoteService(private val serializer: Serializer = JSONSerializer(File("note
         lastId = (notes.maxOfOrNull { it.id } ?: -1) + 1
     }
 
+    /** Writes the current notes to the configured serializer. */
     fun store() {
         serializer.write(notes.toTypedArray())
     }
