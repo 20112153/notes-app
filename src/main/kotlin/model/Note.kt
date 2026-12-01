@@ -6,11 +6,13 @@ data class Note(
     var body: String,
     var priority: Int,
     var category: String,
-    var isArchived: Boolean
+    var isArchived: Boolean,
+    var status: String = "todo",
+    var tags: List<String> = emptyList()
 ){
     override fun toString(): String {
-        val status = if (isArchived) "ARCHIVED" else "ACTIVE"
-        return "$id: $title | $body | Priority: $priority | Category: $category [$status]"
+        val archiveStatus = if (isArchived) "ARCHIVED" else "ACTIVE"
+        return "$id: $title | $body | Priority: $priority | Category: $category [$archiveStatus] | Status: $status | Tags: " + tags.joinToString(", ")
     }
 
 }

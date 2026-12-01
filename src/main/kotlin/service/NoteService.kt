@@ -48,51 +48,24 @@ class NoteService(private val serializer: Serializer = JSONSerializer(File("note
 
     fun numberOfNotes(): Int = notes.size
 
-    fun numberOfArchivedNotes(): Int {
-        var count = 0
-        for (note in notes) if (note.isArchived) count++
-        return count
-    }
+    fun numberOfArchivedNotes() = notes.count { it.isArchived }
 
-    fun numberOfActiveNotes(): Int {
-        var count = 0
-        for (note in notes) if (!note.isArchived) count++
-        return count
-    }
+    fun numberOfActiveNotes() = notes.count { !it.isArchived }
 
-    fun numberOfNotesByCategory(category: String): Int {
-        var count = 0
-        for (note in notes) if (note.category.equals(category, ignoreCase = true)) count++
-        return count
-    }
+    fun numberOfNotesByCategory(category: String) = notes.count { it.category.equals(category, ignoreCase = true) }
 
-    fun numberOfNotesByPriority(priority: Int): Int {
-        var count = 0
-        for (note in notes) if (note.priority == priority) count++
-        return count
-    }
-    fun getActiveNotes(): List<Note> {
-        val result = ArrayList<Note>()
-        for (note in notes) if (!note.isArchived) result.add(note)
-        return result
-    }
+    fun numberOfNotesByPriority(priority: Int) = notes.count { it.priority == priority }
 
-    fun getArchivedNotes(): List<Note> {
-        val result = ArrayList<Note>()
-        for (note in notes) if (note.isArchived) result.add(note)
-        return result
-    }
+    fun getActiveNotes() = notes.filter { !it.isArchived }
 
-    fun getNotesByCategory(category: String): List<Note> {
-        val result = ArrayList<Note>()
-        for (note in notes) if (note.category.equals(category, ignoreCase = true)) result.add(note)
-        return result
-    }
+    fun getArchivedNotes() = notes.filter { it.isArchived }
 
-    fun getNotesByPriority(priority: Int): List<Note> {
-        val result = ArrayList<Note>()
-        for (note in notes) if (note.priority == priority) result.add(note)
-        return result
+    fun getNotesByCategory(category: String) = notes.filter { it.category.equals(category, ignoreCase = true) }
+
+    fun getNotesByPriority(priority: Int) = notes.filter { it.priority == priority }
+
+    fun searchNotesByContent(content: String) = notes.filter {
+        it.title.contains(content, ignoreCase = true) || it.body.contains(content, ignoreCase = true)
     }
 
     fun load() {

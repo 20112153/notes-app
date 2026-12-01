@@ -14,3 +14,9 @@ Course reference: https://tutors.dev/course/sdt-sept-2026
 - Save and load using XML or JSON (JSON is the default).
 - Restore IDs after loading to avoid duplicate identifiers.
 - Persistence tests use isolated temporary files.
+
+## V4.0
+- Lambda-based counting, listing and title/body search.
+- Note status and multiple tags.
+- Input validation and tests for priority, category, status and tags.
+- Paper exercise answers in lab-notes.

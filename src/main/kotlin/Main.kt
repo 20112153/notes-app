@@ -4,6 +4,7 @@ import service.NoteService
 import utils.readNextBoolean
 import utils.readNextInt
 import utils.readNextLine
+import utils.ValidateInput
 
 val noteService = NoteService()
 private val logger = KotlinLogging.logger {}
@@ -24,6 +25,7 @@ fun mainMenu(): Int {
          > |   3) Update a note             |
          > |   4) Delete a note             |
          > |   5) Archive a note            |
+         > |   6) Search notes              |
          > |  20) Save notes                |
          > |  21) Load notes                |
          > ----------------------------------
@@ -43,6 +45,7 @@ fun runMenu (){
             3 -> updateNote()
             4 -> deleteNote()
             5 -> archiveNote()
+            6 -> searchNotes()
             20 -> save()
             21 -> load()
             0 -> logger.info { "Notes App Exiting" }
@@ -52,13 +55,15 @@ fun runMenu (){
 }
 
 fun addNote(){
-    val title = readNextLine("Title: ")
+    val title = ValidateInput.readTitle()
     val body = readNextLine("Body: ")
-    val priority = readNextInt("Priority (1-5): ")
-    val category = readNextLine("Category: ")
+    val priority = ValidateInput.readPriority()
+    val category = ValidateInput.readCategory()
+    val status = ValidateInput.readStatus()
+    val tags = ValidateInput.readTags()
 
     noteService.addNote(
-        Note(0, title, body, priority, category, false)
+        Note(0, title, body, priority, category, false, status, tags)
     )
 
     println("Note added")
@@ -78,13 +83,15 @@ fun listNotes() {
 
 fun updateNote() {
     val id = readNextInt("Enter ID: ")
-    val title = readNextLine("Title: ")
+    val title = ValidateInput.readTitle()
     val body = readNextLine("Body: ")
-    val priority = readNextInt("Priority (1-5): ")
-    val category = readNextLine("Category: ")
+    val priority = ValidateInput.readPriority()
+    val category = ValidateInput.readCategory()
+    val status = ValidateInput.readStatus()
+    val tags = ValidateInput.readTags()
     val isArchived = readNextBoolean("Archive the note (y/n): ")
 
-    val updated = Note(id, title, body, priority, category, isArchived)
+    val updated = Note(id, title, body, priority, category, isArchived, status, tags)
 
     if (noteService.updateNote(id, updated)) {
         println("Updated")
@@ -134,4 +141,9 @@ fun load() {
     } catch (e: Exception) {
         println("Unable to load: " + e.message)
     }
+}
+fun searchNotes() {
+    val query = readNextLine("Search title/body: ")
+    val notes = noteService.searchNotesByContent(query)
+    if (notes.isEmpty()) println("No notes found") else printNotes(notes)
 }
